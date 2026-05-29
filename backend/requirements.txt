@@ -1,0 +1,15 @@
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.34,<0.35
+sqlmodel>=0.0.22,<0.1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+python-multipart>=0.0.20
+httpx>=0.27,<0.29
+openai>=1.59,<2
+pdfplumber>=0.11,<0.12
+pypdf>=5,<6
+fastembed>=0.5,<0.6
+rank-bm25>=0.2.2
+# Pillow and numpy are left to the resolver to satisfy fastembed + pdfplumber jointly.
+Pillow>=10.3
+numpy>=1.26,<3

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# App data (DB, uploaded receipts, retrieval index) — regenerated at runtime
+backend/data/
+
+# Env / secrets
+.env
+backend/.env
+
+# Node / Next
+node_modules/
+frontend/.next/
+frontend/out/
+bun.lockb
+
+# OS
+.DS_Store
+Thumbs.db

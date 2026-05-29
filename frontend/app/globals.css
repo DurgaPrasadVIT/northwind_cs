@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Design tokens — semantic, theme-driven. Utilities like `bg-surface`,
+   `text-muted`, `border-line`, `text-success` are generated from these.
+---------------------------------------------------------------------------- */
+@theme {
+  --color-bg: #0a0c10;
+  --color-surface: #12151c;
+  --color-surface-2: #1a1e27;
+  --color-surface-3: #222734;
+  --color-line: #272d3a;
+  --color-line-strong: #353c4d;
+
+  --color-foreground: #e8eaed;
+  --color-muted: #9aa3b2;
+  --color-subtle: #6b7280;
+
+  --color-brand: #4f8cff;
+  --color-brand-fg: #ffffff;
+  --color-brand-soft: #18243d;
+
+  --color-success: #34c759;
+  --color-warning: #f5a623;
+  --color-danger: #ff5a52;
+  --color-info: #4f8cff;
+
+  --radius-card: 14px;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(79, 140, 255, 0.06), transparent 60%),
+      var(--color-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reusable, semantic component classes — keep markup uniform across pages.
+---------------------------------------------------------------------------- */
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface p-5 shadow-sm;
+  }
+  .card-pad-lg {
+    @apply p-6;
+  }
+
+  /* Inputs --------------------------------------------------------------- */
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface-2 px-3 py-2 text-foreground
+           placeholder:text-subtle outline-none transition
+           focus:border-brand focus:ring-2 focus:ring-brand/30;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-wide text-muted;
+  }
+
+  /* Buttons -------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line
+           bg-surface-2 px-4 py-2 text-sm font-medium text-foreground transition
+           hover:border-line-strong hover:bg-surface-3
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-transparent bg-brand text-brand-fg
+           hover:bg-brand/90 hover:border-transparent;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-surface-2;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  /* Status badges -------------------------------------------------------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5
+           text-xs font-semibold capitalize;
+  }
+  .badge-dot::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-current;
+  }
+  .badge-compliant {
+    @apply border-success/30 bg-success/10 text-success;
+  }
+  .badge-flagged {
+    @apply border-warning/30 bg-warning/10 text-warning;
+  }
+  .badge-rejected {
+    @apply border-danger/30 bg-danger/10 text-danger;
+  }
+  .badge-needs_info,
+  .badge-info {
+    @apply border-info/30 bg-info/10 text-info;
+  }
+  .badge-neutral {
+    @apply border-line-strong bg-surface-3 text-muted;
+  }
+
+  /* Citation / quote ----------------------------------------------------- */
+  .quote {
+    @apply rounded-md border-l-2 border-brand bg-surface-2 px-3 py-2 text-[13px] text-muted;
+  }
+
+  /* Status rail — left accent on cards ----------------------------------- */
+  .rail {
+    @apply border-l-[3px] border-l-line;
+  }
+  .rail-compliant {
+    @apply border-l-success;
+  }
+  .rail-flagged {
+    @apply border-l-warning;
+  }
+  .rail-rejected {
+    @apply border-l-danger;
+  }
+  .rail-needs_info {
+    @apply border-l-info;
+  }
+
+  /* Table ---------------------------------------------------------------- */
+  .table {
+    @apply w-full border-collapse text-sm;
+  }
+  .table thead th {
+    @apply border-b border-line px-4 py-3 text-left text-xs font-semibold
+           uppercase tracking-wide text-muted;
+  }
+  .table tbody td {
+    @apply border-b border-line/60 px-4 py-3 align-middle;
+  }
+  .table tbody tr {
+    @apply transition hover:bg-surface-2/60;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}

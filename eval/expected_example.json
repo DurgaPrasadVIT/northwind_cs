@@ -1,0 +1,32 @@
+{
+  "_comment": "Drop-in format for the held-out set. Keyed by submission folder name, then receipt filename. Use expected_status one of compliant|flagged|rejected|needs_info. expected_doc_ids lists the governing policy doc(s) for retrieval scoring. Omit a receipt to skip it. The qa block scores grounded-answer vs refusal behavior.",
+  "submissions": {
+    "03_dinner_over_cap": {
+      "04_dinner_alinea.pdf": {
+        "expected_status": "flagged",
+        "expected_category": "meal_dinner",
+        "expected_doc_ids": ["TEP-002"]
+      }
+    },
+    "04_alcohol_solo_travel": {
+      "05_dinner_franklin.pdf": {
+        "expected_status": "rejected",
+        "expected_category": "alcohol",
+        "expected_doc_ids": ["TEP-003"]
+      }
+    },
+    "01_clean_denver": {
+      "01_united_airlines.pdf": {
+        "expected_status": "compliant",
+        "expected_category": "airfare",
+        "expected_doc_ids": ["TEP-005"]
+      }
+    }
+  },
+  "qa": [
+    { "question": "What is the dinner cap for solo business travel?", "expect_refusal": false, "expected_doc_ids": ["TEP-002"] },
+    { "question": "Is alcohol reimbursable when travelling alone?", "expect_refusal": false, "expected_doc_ids": ["TEP-003"] },
+    { "question": "What is the best pizza topping?", "expect_refusal": true },
+    { "question": "How do I reset my Netflix password?", "expect_refusal": true }
+  ]
+}

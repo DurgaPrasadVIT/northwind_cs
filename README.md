@@ -1,4 +1,4 @@
-# Northwind Logistics — AI Expense Pre-Review
+# AI Expense Pre-Review
 
 An AI-assisted pre-review system for a finance team. A reviewer uploads an employee's trip
 receipts (PDF / image / text) and gets, per line item: a category, a verdict
